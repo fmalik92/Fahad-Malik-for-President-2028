@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fahad Malik — independent 2028 presidential campaign information, principles, and policy initiatives.">
+  <meta name="theme-color" content="#101f3d">
+  <title>Fahad Malik | President 2028</title>
+  <style>
+    :root {
+      --navy: #080d17;
+      --navy-deep: #03060c;
+      --red: #a51e2b;
+      --red-dark: #7e1420;
+      --white: #f4f0e7;
+      --light: #e8e2d6;
+      --ink: #17191e;
+      --muted: #77736b;
+      --line: #c9c0b2;
+      --content: 1160px;
+      --gold: #b89a5a;
+      --shadow: 0 18px 44px rgba(0,0,0,.16);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.72;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      min-height: 76px;
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: 15px max(5%, calc((100% - var(--content)) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      border-bottom: 3px solid var(--red);
+      box-shadow: 0 5px 20px rgba(0,0,0,.22);
+    }
+    .brand {
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--gold); }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; }
+    nav a {
+      color: #e9e3d8;
+      text-decoration: none;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+    nav a:hover { color: #d5b979; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--white);
+      text-align: center;
+      padding: clamp(100px, 14vw, 170px) 22px clamp(105px, 14vw, 160px);
+      background:
+        linear-gradient(90deg, rgba(3,6,12,.94), rgba(8,13,23,.79), rgba(3,6,12,.94)),
+        repeating-linear-gradient(0deg, #101b2d 0px, #101b2d 2px, #0a1220 2px, #0a1220 5px);
+      border-bottom: 8px solid var(--red);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 24px;
+      border: 1px solid rgba(184,154,90,.42);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "1776";
+      position: absolute;
+      z-index: -1;
+      right: 2%;
+      bottom: -100px;
+      color: rgba(255,255,255,.035);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(150px, 30vw, 390px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -18px;
+    }
+    .hero-inner { max-width: 980px; margin: auto; }
+    .eyebrow, .section-kicker {
+      color: var(--gold);
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 4px;
+      font-size: 11px;
+      line-height: 1.6;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 26px 0 22px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(42px, 8vw, 88px);
+      line-height: .98;
+      letter-spacing: -2.8px;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-shadow: 0 5px 25px rgba(0,0,0,.35);
+    }
+    .hero .motto {
+      margin: 0 0 20px;
+      color: #e6d6b5;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(15px, 2.3vw, 20px);
+      font-weight: 800;
+      letter-spacing: 5px;
+    }
+    .hero p { max-width: 720px; margin: 13px auto; color: #d5d3ce; font-size: 17px; }
+    .button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 15px 27px;
+      border: 1px solid var(--red);
+      border-radius: 0;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .button-outline { background: transparent; border-color: var(--gold); color: #e8d9b9; margin-left: 8px; }
+    .button-outline:hover { background: rgba(184,154,90,.12); }
+
+    section { padding: clamp(65px, 9vw, 100px) 7%; }
+    .section-inner { max-width: var(--content); margin: auto; }
+    .intro { max-width: 850px; margin: auto; text-align: center; }
+    h2 {
+      margin: 10px 0 17px;
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(30px, 4.2vw, 43px);
+      line-height: 1.12;
+      letter-spacing: -1px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .intro p { color: #4e4a43; }
+    .light { background: var(--light); }
+    .light h2::after, .record-link h2::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 4px;
+      margin: 18px auto 0;
+      background: var(--red);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 18px;
+      margin-top: 42px;
+    }
+    .card {
+      min-height: 100%;
+      padding: 28px;
+      border: 1px solid #d0c7b9;
+      border-top: 5px solid var(--red);
+      border-radius: 0;
+      background: #fbf9f4;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18px;
+      line-height: 1.28;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .card p { margin: 0; color: #565149; font-size: 15px; }
+    .number {
+      margin-bottom: 13px;
+      color: var(--red);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+    }
+    .statement {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      text-align: center;
+      background: var(--navy);
+      border-top: 8px solid var(--red);
+      border-bottom: 8px solid var(--red);
+    }
+    .statement h2 { color: var(--white); }
+    .statement .section-kicker { color: var(--gold); }
+    .statement p { max-width: 800px; margin: 20px auto; color: #e3dfd6; font-size: 19px; }
+    .year-mark {
+      margin-top: 35px;
+      color: var(--gold);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 900;
+      letter-spacing: 8px;
+    }
+    .record-link { text-align: center; }
+    .record-link p { max-width: 700px; margin: 0 auto; color: #565149; }
+    footer {
+      padding: 46px 20px;
+      color: white;
+      text-align: center;
+      background: var(--navy-deep);
+      border-top: 5px solid var(--red);
+    }
+    footer h2 {
+      margin: 0 0 7px;
+      color: white;
+      font-size: 27px;
+      letter-spacing: 3px;
+    }
+    footer p { margin: 6px 0; }
+    .small { max-width: 760px; margin: 15px auto 0; color: #bcb8ae; font-size: 12px; }
+    .footer-tagline { color: var(--gold); font-family: Arial, Helvetica, sans-serif; font-weight: 800; letter-spacing: 1.5px; }
+    @media (max-width: 720px) {
+      .site-header { position: static; flex-direction: column; gap: 12px; padding: 17px 5%; }
+      nav { justify-content: center; gap: 8px 14px; }
+      nav a { font-size: 10px; }
+      .hero { padding-top: 88px; padding-bottom: 92px; }
+      .hero h1 { letter-spacing: -1.5px; }
+      .hero::before { inset: 12px; }
+      .button-outline { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Fahad Malik campaign home">FAHAD <span>MALIK</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">ABOUT</a>
+      <a href="#principles">PRINCIPLES</a>
+      <a href="#platform">PLATFORM</a>
+      <a href="#declaration">DECLARATION</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Republican Presidential Candidate · 2028</div>
+        <h1>A NEW DECLARATION.<br>A NEW DIRECTION.</h1>
+        <p class="motto">LIBERTY. REPUBLIC. RENEWAL.</p>
+        <p>A grassroots presidential candidacy centered on America's founding principles and a vision for the future.</p>
+        <a class="button" href="#platform">EXPLORE THE PLATFORM</a>
+        <a class="button button-outline" href="#about">MEET FAHAD</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-inner intro">
+        <div class="section-kicker">The candidate</div>
+        <h2>Meet Fahad Malik</h2>
+        <p>Fahad Malik is a Republican presidential candidate for the 2028 United States presidential election. His campaign is centered on American republicanism, constitutional principles, individual liberty, government accountability and peaceful development.</p>
+        <p>Beginning with no campaign funding, Malik identifies his candidacy as a grassroots effort focused on ideas rather than financial resources.</p>
+      </div>
+    </section>
+
+    <section class="light" id="principles">
+      <div class="section-inner">
+        <div class="intro">
+          <div class="section-kicker">Foundational values</div>
+          <h2>American Republicanism</h2>
+          <p>A republic is built on the principle that political authority belongs to the people and is exercised through representative government under a constitution.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Constitutional Government</h3>
+            <p>Government authority must operate within constitutional limits and the rule of law.</p>
+          </article>
+          <article class="card">
+            <h3>Individual Liberty</h3>
+            <p>Protect individual rights, freedoms and personal independence.</p>
+          </article>
+          <article class="card">
+            <h3>Popular Sovereignty</h3>
+            <p>The legitimacy of government comes from the consent of the governed.</p>
+          </article>
+          <article class="card">
+            <h3>Government Accountability</h3>
+            <p>Public institutions must remain accountable to the citizens they serve.</p>
+          </article>
+          <article class="card">
+            <h3>Federalism</h3>
+            <p>Respect the constitutional division of responsibilities between federal and state governments.</p>
+          </article>
+          <article class="card">
+            <h3>Civic Responsibility</h3>
+            <p>Encourage participation, public service and informed citizenship.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform">
+      <div class="section-inner">
+        <div class="intro">
+          <div class="section-kicker">Policy priorities</div>
+          <h2>Four Major Initiatives</h2>
+          <p>Four areas of proposed national and international transformation.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="number">INITIATIVE 01</div>
+            <h3>Reaffirm the Declaration</h3>
+            <p>Personally re-sign the Declaration of Independence as a symbolic reaffirmation of America's founding principles: equality, liberty, individual rights and government by consent.</p>
+          </article>
+          <article class="card">
+            <div class="number">INITIATIVE 02</div>
+            <h3>Dismantle the Military-Industrial Complex</h3>
+            <p>Pursue structural reform of the military-industrial complex, reduce excessive military-industrial influence and redirect resources toward peaceful development and civilian industries.</p>
+          </article>
+          <article class="card">
+            <div class="number">INITIATIVE 03</div>
+            <h3>Global Industrial Hemp Agriculture</h3>
+            <p>Establish a global industrial hemp agricultural initiative, exploring sustainable applications in construction, textiles, paper, manufacturing and renewable materials.</p>
+          </article>
+          <article class="card">
+            <div class="number">INITIATIVE 04</div>
+            <h3>Clean Energy</h3>
+            <p>Advance renewable energy development, including solar, wind, geothermal and other clean technologies. Encourage innovation and sustainable infrastructure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement" id="declaration">
+      <div class="section-inner">
+        <div class="section-kicker">A personal declaration</div>
+        <h2>A Personal Declaration</h2>
+        <p>The Declaration of Independence remains one of the defining documents in American history.</p>
+        <p>My intention is to personally re-sign the Declaration as an act of reaffirmation of the principles upon which this republic was founded.</p>
+        <p>Liberty is a responsibility. Government is a public trust. The republic belongs to its people.</p>
+        <div class="year-mark">1776 · 2028</div>
+      </div>
+    </section>
+
+    <section class="light">
+      <div class="section-inner intro">
+        <div class="section-kicker">A people-powered effort</div>
+        <h2>A Grassroots Candidacy</h2>
+        <p>This presidential candidacy begins with zero campaign funding. Its identity is rooted in grassroots participation, independent thinking and the exchange of ideas.</p>
+        <p>No campaign wealth is claimed. No endorsements or organizational support are implied.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner record-link">
+        <div class="section-kicker">Transparency</div>
+        <h2>Official Public Record</h2>
+        <p>View the federal candidate registration and available campaign disclosure information.</p>
+        <a class="button" href="https://www.fec.gov/data/candidate/P80010135/" target="_blank" rel="noopener noreferrer">VIEW FEC RECORD</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h2>FAHAD MALIK</h2>
+    <p>Republican Presidential Candidate · 2028</p>
+    <p class="footer-tagline">A New Declaration. A New Direction.</p>
+    <p class="small">This is an independently drafted candidate information website. It is not affiliated with the Republican National Committee or the federal government.</p>
+    <p class="small">© 2026 Fahad Malik · Campaign website draft</p>
+  </footer>
+</body>
+</html>
