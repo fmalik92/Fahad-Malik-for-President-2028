@@ -124,7 +124,10 @@
       text-shadow: 0 5px 25px rgba(0,0,0,.35);
     }
     .hero .motto {
-      margin: 0 0 20px;
+      display: block;
+      width: 100%;
+      margin: 0 auto 20px;
+      text-align: center;
       color: #e6d6b5;
       font-family: Arial, Helvetica, sans-serif;
       font-size: clamp(15px, 2.3vw, 20px);
@@ -258,7 +261,7 @@
     }
     footer p { margin: 6px 0; }
     .small { max-width: 760px; margin: 15px auto 0; color: #bcb8ae; font-size: 12px; }
-    .footer-tagline { color: var(--gold); font-family: Arial, Helvetica, sans-serif; font-weight: 800; letter-spacing: 1.5px; }
+    .footer-tagline { display: block; width: 100%; margin-left: auto; margin-right: auto; text-align: center; color: var(--gold); font-family: Arial, Helvetica, sans-serif; font-weight: 800; letter-spacing: 1.5px; }
     @media (max-width: 720px) {
       .site-header { position: static; flex-direction: column; gap: 12px; padding: 17px 5%; }
       nav { justify-content: center; gap: 8px 14px; }
